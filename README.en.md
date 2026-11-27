@@ -15,7 +15,7 @@
 
 </div>
 
-> **Maintenance status**: DSH now ships an experimental Auto review capability (`@deepseek-ai/dsh-experimental-auto-review` — per-tool LLM authorization review that replaces manual approval under the `ask` approval policy), which overlaps with this plugin's "LLM-judge auto-approval". As a result this plugin **may stop being maintained in the future**; if you want the official native auto-approval, evaluate that experimental feature. The current version still tracks DSH compatibility (most recently tested on **0.2.1-rc.2**).
+> **Unmaintained**: DeepSeek Harness now implements experimental Auto review (`@deepseek-ai/dsh-experimental-auto-review`), an automatic review capability that overlaps with this plugin's "LLM-judge auto-approval". This repository is therefore **no longer maintained** and no longer tracks DSH compatibility; the code remains available but is no longer updated. To use automatic approval, enable the experimental capability from the Plugins page.
 
 When a session is in a writable sandbox mode and the approval policy is `ask`, `dsh-yolo-mode` intercepts `escalate sandbox to ...` requests and, according to the **preset** you choose or a **custom permission hierarchy**, has an LLM adjudicate "allow / deny / delegate". Any uncertain or failed path never allows escalation (**fail-closed**).
 

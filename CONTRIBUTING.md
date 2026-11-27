@@ -43,7 +43,7 @@
 ## 注意事项
 
 - **fail-closed 原则不可弱化**：任何不确定、超时、解析失败、模型异常的分支都必须**转人工或拒绝**，绝不能默认放行。改动裁决逻辑时请显式覆盖这些失败路径。
-- **维护状态**：DSH 官方已提供实验性 Auto review（`@deepseek-ai/dsh-experimental-auto-review`），与本插件功能重叠，本项目**可能在未来停止维护**。当前仍跟进 DSH 兼容；提大改动前建议先开 Issue 讨论方向。
+- **停止维护**：DSH 官方已实现实验性 Auto review 自动审查（`@deepseek-ai/dsh-experimental-auto-review`），与本插件功能重叠，本项目**不再维护**，不再接受功能、修复或兼容性更新。
 
 ---
 

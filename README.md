@@ -15,7 +15,7 @@
 
 </div>
 
-> **维护状态**：官方已在 DSH 中提供实验性 Auto review 能力（`@deepseek-ai/dsh-experimental-auto-review`，LLM 逐工具授权审查，在 `ask` 审批策略下替代人工审批），与本插件的「LLM 裁判自动审批」功能重叠。因此本插件**可能在未来停止维护**；如需官方原生的自动审批，可评估该实验性功能。当前版本仍会跟进 DSH 兼容（最近实测 **0.2.1-rc.2**）。
+> **停止维护**：DeepSeek Harness 官方已实现实验性 Auto review 自动审查功能（`@deepseek-ai/dsh-experimental-auto-review`），与本插件的「LLM 裁判自动审批」功能重叠。因此本仓库**不再维护**，也不再跟进 DSH 兼容性；代码保留但不再更新。如需自动审批，可在插件页启用该实验性功能。
 
 当会话处于可写沙箱模式、审批策略为 `ask` 时，`dsh-yolo-mode` 拦截 `escalate sandbox to ...` 升权申请，按你选择的**预设**或**自定义权限层级**由大模型裁决「放行 / 拒绝 / 转人工」。任何不确定或失败路径都不会放行（**fail-closed**）。
 

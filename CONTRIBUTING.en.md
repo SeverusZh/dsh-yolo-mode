@@ -43,7 +43,7 @@ Changes to adjudication policy and failure paths must ship with tests (especiall
 ## Notes for this repo
 
 - **The fail-closed principle must not be weakened**: every uncertain, timed-out, unparseable or model-error branch must **escalate to a human or deny** — never allow by default. Cover those failure paths explicitly when changing adjudication logic.
-- **Maintenance status**: DSH now ships an experimental Auto review (`@deepseek-ai/dsh-experimental-auto-review`) that overlaps with this plugin, so this project **may be discontinued in the future**. It still tracks DSH compatibility for now; please open an issue to discuss direction before large changes.
+- **Unmaintained**: DSH now implements experimental Auto review (`@deepseek-ai/dsh-experimental-auto-review`), which overlaps with this plugin. This project is **no longer maintained** and no longer accepts feature, fix, or compatibility updates.
 
 ---
 
