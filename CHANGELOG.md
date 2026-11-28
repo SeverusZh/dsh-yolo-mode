@@ -2,6 +2,13 @@
 
 本项目遵循 [Semantic Versioning](https://semver.org/)。
 
+## 0.6.7 - 2026-11-29
+
+### 兼容性
+
+- **DSH 0.2.3-alpha.3**：React 声明放宽到 19；真实 Cordis 探针改用 4.2 的
+  config 捕获方式；141 项测试与 client 构建通过，隔离实例 `statusView` 实测可用。
+
 ## 0.6.6 - 2026-10-19
 
 ### 新增
