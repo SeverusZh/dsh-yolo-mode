@@ -88,7 +88,7 @@ function textChunks(text) {
  * @param {object} [config] 插件行 config（经真实 Config schema 解析）
  * @param {{mode?:string, workspaceRoot?:string}} [policy] sandboxPolicy.resolve 返回值
  * @param {Function} [produce] FakeLlm 的 stream 产出
- * @returns {Promise<{ctx: Context, settings: FakeSettings, llm: FakeLlm, fiber: object}>}
+ * @returns {Promise<{ctx: Context, settings: FakeSettings, llm: FakeLlm, fiber: object, config: object}>}
  */
 async function boot(config, { policy, produce } = {}) {
   const ctx = new Context()
@@ -105,11 +105,22 @@ async function boot(config, { policy, produce } = {}) {
       }),
     })
   })
-  const fiber = ctx.plugin({ name, inject, apply, Config }, config ?? {})
+  // cordis 4.2 no longer exposes the resolved config on the returned fiber;
+  // capture the reference the plugin itself receives.
+  let resolvedConfig
+  const fiber = ctx.plugin({
+    name,
+    inject,
+    Config,
+    apply(inner, entryConfig) {
+      resolvedConfig = entryConfig
+      return apply(inner, entryConfig)
+    },
+  }, config ?? {})
   await fiber
   // 让 settings 的 ctx.inject 回调落地（页面策略注册）。
   await Promise.resolve()
-  return { ctx, settings: ctx.get('settings'), llm, fiber }
+  return { ctx, settings: ctx.get('settings'), llm, fiber, config: resolvedConfig }
 }
 
 /** 构造一个升权审批申请（agent.session 为裸 DSH 会话字形）。 */
@@ -152,10 +163,10 @@ test('probe: 插件在真实 Context 上激活且以 auto:false 注册设置页�
 })
 
 test('probe: 空条目 config → Config schema 解析出 volatile 引用与默认值', async () => {
-  const { ctx, fiber } = await boot({})
+  const { ctx, config } = await boot({})
   try {
     // cordis 用插件导出的 Config 解析条目 config：空 config 也得到对象。
-    const resolved = fiber.config
+    const resolved = config
     assert.equal(isVolatile(resolved.preset), true, 'preset must be a live volatile reference')
     assert.equal(resolved.preset.get(), 'balanced', 'preset default applies')
     assert.deepEqual(resolved.modes.get(), [], 'unset modes resolve to the empty collection')
@@ -296,16 +307,16 @@ test('probe: 裁判只产出 reasoning 块（推理预算耗尽，Issue #1）→
 })
 
 test('probe: volatile 设置就地更新后 effective config 立即生效（balanced → yolo，不重启插件）', async () => {
-  const { ctx, fiber } = await boot({ preset: 'balanced' })
+  const { ctx, config } = await boot({ preset: 'balanced' })
   try {
     // 初始 balanced：workspace-write 升权走 judge → 未配置裁判 → delegate。
     assert.equal(await ask(ctx, makeRequest()), 'unavailable')
     // loader `_commitVolatile` 的同一原语：把新解析值的 preset 写回插件持有的
     // volatile 引用（就地，不重启）。插件 effectiveConfig() 读到新值。
-    const refBefore = fiber.config.preset
-    updateVolatile(fiber.config.preset, Config({ preset: 'yolo' }).preset)
-    assert.equal(fiber.config.preset, refBefore, 'volatile reference identity is stable (in-place update)')
-    assert.equal(fiber.config.preset.get(), 'yolo')
+    const refBefore = config.preset
+    updateVolatile(config.preset, Config({ preset: 'yolo' }).preset)
+    assert.equal(config.preset, refBefore, 'volatile reference identity is stable (in-place update)')
+    assert.equal(config.preset.get(), 'yolo')
     assert.equal(await ask(ctx, makeRequest()), 'allowed-once')
   } finally {
     await ctx.dispose?.()
